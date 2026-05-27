@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahnarztpraxis in der Fürstenstraße — Dr. Sven Gangfuß | Zahnarzt in Bonn</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg: #657388;
+    --bg-deep: #4f5b6e;
+    --bg-soft: #7a8699;
+    --primary: #FFFFFF;
+    --accent: #FAFAFA;
+    --ink: #1a1f2a;
+  }
+  * { -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    background: var(--bg);
+    color: var(--primary);
+    overflow-x: hidden;
+  }
+  .font-display {
+    font-family: 'Didot', 'Bodoni 72', 'Bodoni MT', 'Cormorant Garamond', Garamond, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+    letter-spacing: 0.02em;
+  }
+  .font-sans {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  /* Layered atmospheric background */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 80% 20%, rgba(255,255,255,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 80%, rgba(79,91,110,0.7) 0%, transparent 60%),
+      linear-gradient(135deg, #657388 0%, #4f5b6e 100%);
+    position: relative;
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.18;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  /* Decorative tooth */
+  .tooth-mark {
+    position: absolute; font-family: 'Didot', serif; font-size: 28rem; line-height: 0.8;
+    color: rgba(255,255,255,0.04); pointer-events: none; user-select: none;
+  }
+
+  /* Reveal animations */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .stagger > * { opacity: 0; transform: translateY(20px); animation: rise 0.9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .stagger > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.25s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.4s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.55s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.7s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.85s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  /* CTA buttons */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--accent); color: var(--ink);
+    padding: 1.1rem 1.8rem;
+    border-radius: 999px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    font-weight: 500; font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    transition: all 0.3s cubic-bezier(.2,.7,.2,1);
+    border: 1px solid rgba(255,255,255,0.4);
+    min-height: 48px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.3); }
+  .btn-primary .arrow { transition: transform 0.3s; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--primary);
+    padding: 1.1rem 1.5rem;
+    font-family: -apple-system, sans-serif;
+    font-weight: 400; font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    transition: border-color 0.3s;
+    min-height: 48px;
+  }
+  .btn-ghost:hover { border-color: var(--primary); }
+
+  /* Editorial number labels */
+  .chapter-num {
+    font-family: 'Didot', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* Marquee */
+  .marquee {
+    display: flex; gap: 4rem;
+    animation: scroll 40s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Card */
+  .card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); transform: translateY(-4px); }
+
+  /* Diagonal divider */
+  .arc-top {
+    height: 80px;
+    background: var(--bg-deep);
+    clip-path: ellipse(70% 100% at 50% 100%);
+    margin-bottom: -1px;
+  }
+
+  /* Form */
+  .field {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--primary);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    font-family: -apple-system, sans-serif;
+    font-size: 1rem;
+    width: 100%;
+    transition: all 0.3s;
+    min-height: 48px;
+  }
+  .field:focus { outline: none; border-color: var(--accent); background: rgba(255,255,255,0.14); }
+  .field::placeholder { color: rgba(255,255,255,0.5); }
+
+  /* FAQ */
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details .plus { transition: transform 0.3s; }
+  details[open] .plus { transform: rotate(45deg); }
+  details[open] .answer { animation: rise 0.4s ease forwards; }
+
+  /* Sticky mobile CTA */
+  .sticky-mobile {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(79,91,110,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 0.75rem 1rem;
+    z-index: 50;
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .sticky-mobile { display: block; }
+    body { padding-bottom: 80px; }
+    .tooth-mark { font-size: 14rem; }
+  }
+
+  /* Vertical text */
+  .vtext { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.3em; font-size: 0.7rem; text-transform: uppercase; }
+
+  /* Pulsing dot */
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #8de28d;
+    box-shadow: 0 0 0 0 rgba(141,226,141,0.7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(141,226,141,0.7); } 70% { box-shadow: 0 0 0 12px rgba(141,226,141,0); } 100% { box-shadow: 0 0 0 0 rgba(141,226,141,0); } }
+
+  /* Headline drop cap effect */
+  .display-hero {
+    font-size: clamp(2.8rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .display-hero em {
+    font-style: italic;
+    font-family: 'Didot', 'Bodoni MT', serif;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* Section number */
+  .section-label {
+    display: flex; align-items: center; gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  .section-label::before { content: ''; width: 40px; height: 1px; background: rgba(255,255,255,0.4); }
+
+  .underline-anim {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%;
+    transition: background-size 0.4s;
+  }
+  .underline-anim:hover { background-size: 100% 1px; }
+
+  /* Tooth-shaped accent in proof section */
+  .quote-mark {
+    font-family: 'Didot', serif; font-size: 6rem; line-height: 0.5;
+    color: rgba(255,255,255,0.25);
+  }
+</style>
+</head>
+<body class="hero-bg">
+
+<!-- NAVBAR -->
+<header class="relative z-30">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C11 4 8 7 8 11c0 3 1 5 1 9s1 8 3 8c1.5 0 2-2 4-2s2.5 2 4 2c2 0 3-4 3-8s1-6 1-9c0-4-3-7-8-7z" stroke="white" stroke-width="1.5"/>
+      </svg>
+      <span class="font-display text-lg leading-tight">Zahnarztpraxis<br><span class="text-xs font-mono opacity-70 tracking-widest uppercase">Fürstenstraße · Bonn</span></span>
+    </a>
+    <div class="hidden lg:flex items-center gap-10 font-sans text-sm">
+      <a href="#leistungen" class="underline-anim">Kompetenzen</a>
+      <a href="#praxis" class="underline-anim">Praxis</a>
+      <a href="#stimmen" class="underline-anim">Stimmen</a>
+      <a href="#faq" class="underline-anim">FAQ</a>
+    </div>
+    <a href="#termin" class="btn-primary text-sm">
+      Termin sichern
+      <span class="arrow">→</span>
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative px-6 lg:px-12 pt-12 lg:pt-20 pb-32 lg:pb-40 overflow-hidden">
+  <div class="grain"></div>
+  <span class="tooth-mark" style="top: 5%; right: -4%;">✦</span>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="stagger">
+
+      <div class="section-label mb-10">
+        <span>Praxis Dr. Sven Gangfuß</span>
+        <span class="ml-auto flex items-center gap-2 font-sans normal-case tracking-normal text-xs"><span class="pulse-dot"></span> Heute neue Termine frei</span>
+      </div>
+
+      <h1 class="font-display display-hero max-w-5xl">
+        Endlich ein Zahnarzt,<br>
+        zu dem Sie <em>gern</em><br>
+        zurückkehren.
+      </h1>
+
+      <p class="mt-10 max-w-2xl text-lg lg:text-xl font-sans font-light leading-relaxed opacity-90">
+        Sanfte Behandlung, kurze Wartezeiten und das gesamte Spektrum moderner Zahnmedizin — für die ganze Familie. In Schlossnähe, mitten in Bonn.
+      </p>
+
+      <div class="mt-12 flex flex-wrap gap-4 items-center">
+        <a href="#termin" class="btn-primary">
+          Mein Termin in der Fürstenstraße
+          <span class="arrow">→</span>
+        </a>
+        <a href="tel:022865 66 97" class="btn-ghost font-mono">
+          <span>0228 · 65 66 97</span>
+        </a>
+      </div>
+
+      <!-- Trust strip -->
+      <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/15 pt-10">
+        <div>
+          <div class="font-display text-4xl lg:text-5xl">20<span class="text-2xl opacity-60">+</span></div>
+          <div class="font-mono text-[10px] tracking-widest uppercase opacity-70 mt-2">Jahre Erfahrung</div>
+        </div>
+        <div>
+          <div class="font-display text-4xl lg:text-5xl">12.000<span class="text-2xl opacity-60">+</span></div>
+          <div class="font-mono text-[10px] tracking-widest uppercase opacity-70 mt-2">Behandlungen</div>
+        </div>
+        <div>
+          <div class="font-display text-4xl lg:text-5xl">4,9<span class="text-2xl opacity-60">/5</span></div>
+          <div class="font-mono text-[10px] tracking-widest uppercase opacity-70 mt-2">Patientenbewertung</div>
+        </div>
+        <div>
+          <div class="font-display text-4xl lg:text-5xl">24h</div>
+          <div class="font-mono text-[10px] tracking-widest uppercase opacity-70 mt-2">Rückruf garantiert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="border-y border-white/10 py-5 overflow-hidden bg-black/10">
+  <div class="marquee font-display text-3xl italic opacity-70">
+    <span>Endodontie</span><span>✦</span>
+    <span>Prophylaxe</span><span>✦</span>
+    <span>Bleaching</span><span>✦</span>
+    <span>Ästhetik</span><span>✦</span>
+    <span>Implantologie</span><span>✦</span>
+    <span>Zahnerhalt</span><span>✦</span>
+    <span>Parodontologie</span><span>✦</span>
+    <span>Prothetik</span><span>✦</span>
+    <span>Eigenes Labor</span><span>✦</span>
+    <span>Endodontie</span><span>✦</span>
+    <span>Prophylaxe</span><span>✦</span>
+    <span>Bleaching</span><span>✦</span>
+    <span>Ästhetik</span><span>✦</span>
+    <span>Implantologie</span><span>✦</span>
+    <span>Zahnerhalt</span><span>✦</span>
+    <span>Parodontologie</span><span>✦</span>
+    <span>Prothetik</span><span>✦</span>
+    <span>Eigenes Labor</span><span>✦</span>
+  </div>
+</div>
+
+<!-- PAIN SECTION -->
+<section class="px-6 lg:px-12 py-24 lg:py-36 relative">
+  <span class="tooth-mark" style="bottom: -10%; left: -5%;">02</span>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 reveal">
+        <div class="section-label mb-8">
+          <span>01 — Das Problem</span>
+        </div>
+        <h2 class="font-display text-5xl lg:text-6xl leading-[0.95]">
+          Warum so viele Menschen<br>
+          den Zahnarztbesuch<br>
+          <em class="italic">aufschieben.</em>
+        </h2>
+      </div>
+
+      <div class="lg:col-span-7 lg:col-start-6 space-y-8 reveal">
+        <p class="font-sans text-xl font-light leading-relaxed opacity-90">
+          Lange Wartezeiten. Kalte Räume. Eine Behandlung, die sich anfühlt wie am Fließband. Und das Gefühl, mit den eigenen Fragen nicht ernst genommen zu werden.
+        </p>
+
+        <div class="space-y-5 pt-4">
+          <div class="flex gap-5 items-start border-t border-white/10 pt-5">
+            <span class="font-mono text-xs opacity-50 mt-1">01</span>
+            <p class="font-sans text-lg opacity-85">Termine drei Monate im Voraus — und dann doch 45 Minuten Wartezimmer.</p>
+          </div>
+          <div class="flex gap-5 items-start border-t border-white/10 pt-5">
+            <span class="font-mono text-xs opacity-50 mt-1">02</span>
+            <p class="font-sans text-lg opacity-85">Beratung in fünf Minuten zwischen Tür und Behandlungsstuhl.</p>
+          </div>
+          <div class="flex gap-5 items-start border-t border-white/10 pt-5">
+            <span class="font-mono text-xs opacity-50 mt-1">03</span>
+            <p class="font-sans text-lg opacity-85">Schmerzhafte Behandlungen ohne echte Alternative — und der Eindruck, eher Umsatz als Mensch zu sein.</p>
+          </div>
+          <div class="flex gap-5 items-start border-t border-b border-white/10 py-5">
+            <span class="font-mono text-xs opacity-50 mt-1">04</span>
+            <p class="font-sans text-lg opacity-85">Kinder, die nie wieder zum Zahnarzt wollen — und Erwachsene, denen es ähnlich geht.</p>
+          </div>
+        </div>
+
+        <p class="font-display text-3xl italic pt-6 leading-tight">
+          „Das geht auch anders.&rdquo;
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARC -->
+<div class="arc-top"></div>
+
+<!-- SOLUTION SECTION -->
+<section id="leistungen" style="background: var(--bg-deep);" class="px-6 lg:px-12 py-24 lg:py-36 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal max-w-4xl mb-20">
+      <div class="section-label mb-8"><span>02 — Unser Versprechen</span></div>
+      <h2 class="font-display text-5xl lg:text-7xl leading-[0.95]">
+        Zahnmedizin mit Zeit,<br>
+        <em class="italic">Ruhe</em> und einem klaren Plan.
+      </h2>
+      <p class="mt-8 font-sans text-xl font-light leading-relaxed opacity-90 max-w-2xl">
+        Wir nehmen uns Zeit — für Diagnostik, Beratung und für Sie. Das gesamte Spektrum moderner Zahnmedizin unter einem Dach, im eigenen Praxislabor abgestimmt.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+      <div class="card p-8">
+        <span class="font-mono text-xs opacity-60">/ 01</span>
+        <h3 class="font-display text-3xl mt-4 mb-3">Prophylaxe</h3>
+        <p class="font-sans opacity-80 leading-relaxed text-sm">Professionelle Zahnreinigung, die wirklich gründlich ist — und sich angenehm anfühlt. Damit Sie gar nicht erst behandelt werden müssen.</p>
+      </div>
+      <div class="card p-8">
+        <span class="font-mono text-xs opacity-60">/ 02</span>
+        <h3 class="font-display text-3xl mt-4 mb-3">Endodontie</h3>
+        <p class="font-sans opacity-80 leading-relaxed text-sm">Wurzelbehandlung nach modernsten Standards — schmerzarm, mit dem Ziel, jeden Zahn so lange wie möglich zu erhalten.</p>
+      </div>
+      <div class="card p-8">
+        <span class="font-mono text-xs opacity-60">/ 03</span>
+        <h3 class="font-display text-3xl mt-4 mb-3">Implantologie</h3>
+        <p class="font-sans opacity-80 leading-relaxed text-sm">Fester Biss, natürliches Aussehen. Wir planen Ihr Implantat sorgfältig — und beraten ehrlich, wann es Sinn ergibt.</p>
+      </div>
+      <div class="card p-8">
+        <span class="font-mono text-xs opacity-60">/ 04</span>
+        <h3 class="font-display text-3xl mt-4 mb-3">Ästhetik & Bleaching</h3>
+        <p class="font-sans opacity-80 leading-relaxed text-sm">Helle Zähne, harmonische Frontzähne — schonend und ohne Substanzverlust. Für den Moment, in dem Sie wieder gerne lächeln.</p>
+      </div>
+      <div class="card p-8">
+        <span class="font-mono text-xs opacity-60">/ 05</span>
+        <h3 class="font-display text-3xl mt-4 mb-3">Parodontologie</h3>
+        <p class="font-sans opacity-80 leading-relaxed text-sm">Zahnfleisch ist die Basis gesunder Zähne. Wir behandeln Parodontitis frühzeitig und systematisch.</p>
+      </div>
+      <div class="card p-8">
+        <span class="font-mono text-xs opacity-60">/ 06</span>
+        <h3 class="font-display text-3xl mt-4 mb-3">Prothetik im Eigenlabor</h3>
+        <p class="font-sans opacity-80 leading-relaxed text-sm">Kronen, Brücken, Veneers — direkt mit unserem Meisterlabor abgestimmt. Kürzere Wege, präzisere Ergebnisse.</p>
+      </div>
+    </div>
+
+    <div class="mt-16 text-center reveal">
+      <a href="#termin" class="btn-primary">
+        Beratungstermin anfragen
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY / ABOUT -->
+<section id="praxis" class="px-6 lg:px-12 py-24 lg:py-36 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+
+      <div class="lg:col-span-5 reveal">
+        <!-- Decorative portrait card (CSS-only since no image provided) -->
+        <div class="relative aspect-[4/5] rounded-3xl overflow-hidden" style="background: linear-gradient(160deg, #7a8699 0%, #4f5b6e 60%, #3a4456 100%);">
+          <div class="grain"></div>
+          <div class="absolute inset-0 flex flex-col justify-between p-8">
+            <div class="flex justify-between font-mono text-[10px] tracking-widest uppercase opacity-80">
+              <span>Praxisinhaber</span>
+              <span>Bonn · 2024</span>
+            </div>
+            <div>
+              <div class="font-display text-7xl lg:text-8xl leading-none">Dr.<br><em class="italic">Gangfuß</em></div>
+              <div class="vtext absolute top-8 right-8 opacity-80">Fürstenstraße 2</div>
+            </div>
+          </div>
+          <!-- abstract dental motif -->
+          <svg class="absolute -right-10 -bottom-10 opacity-20" width="280" height="280" viewBox="0 0 100 100" fill="none">
+            <path d="M50 10 C30 10 20 25 22 45 C24 60 25 75 30 88 C33 93 38 90 42 82 C45 76 47 72 50 72 C53 72 55 76 58 82 C62 90 67 93 70 88 C75 75 76 60 78 45 C80 25 70 10 50 10Z" stroke="white" stroke-width="0.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 reveal">
+        <div class="section-label mb-8"><span>03 — Wer wir sind</span></div>
+        <h2 class="font-display text-5xl lg:text-6xl leading-[0.95]">
+          Ein eingespieltes Team —<br>
+          <em class="italic">und ein Praxischef,</em><br>
+          dem Sie wichtig sind.
+        </h2>
+        <p class="mt-8 font-sans text-lg font-light leading-relaxed opacity-90">
+          Dr. Sven Gangfuß führt die Praxis in der Fürstenstraße mit einem klaren Ziel: dass Sie sich vom ersten Moment an gut aufgehoben fühlen. Das Herzstück ist ein harmonisches, kompetentes Team — die gute Stimmung überträgt sich spürbar auf jede Behandlung.
+        </p>
+
+        <div class="mt-10 grid sm:grid-cols-2 gap-4 font-sans text-sm">
+          <div class="flex items-start gap-3"><span class="text-xl leading-none mt-0.5">✦</span><span>Effektives Terminmanagement statt langer Wartezeiten</span></div>
+          <div class="flex items-start gap-3"><span class="text-xl leading-none mt-0.5">✦</span><span>Schonende, moderne Behandlungskonzepte</span></div>
+          <div class="flex items-start gap-3"><span class="text-xl leading-none mt-0.5">✦</span><span>Gründliche, ehrliche Beratung — keine Standardlösungen</span></div>
+          <div class="flex items-start gap-3"><span class="text-xl leading-none mt-0.5">✦</span><span>Familienpraxis: vom Kind bis zur Generation 70+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF / TESTIMONIALS -->
+<section id="stimmen" style="background: var(--bg-deep);" class="px-6 lg:px-12 py-24 lg:py-36 relative overflow-hidden">
+  <span class="tooth-mark" style="top: 10%; right: -10%;">"</span>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="reveal max-w-4xl mb-16">
+      <div class="section-label mb-8"><span>04 — Patientenstimmen</span></div>
+      <h2 class="font-display text-5xl lg:text-7xl leading-[0.95]">
+        „Ich komme<br>
+        <em class="italic">gern wieder.&rdquo;</em>
+      </h2>
+      <p class="mt-6 font-sans text-lg opacity-80">Über kein Feedback freuen wir uns mehr. Hier ein paar Stimmen aus unserer Praxis:</p>
+    </div>
+
+    <!-- PLATZHALTER: echte Testimonials hier einsetzen -->
+    <div class="grid md:grid-cols-3 gap-6 reveal">
+      <div class="card p-8">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="font-display text-2xl italic leading-tight mt-2">Endlich ein Zahnarzt, der zuhört. Nach Jahren der Angst gehe ich wieder entspannt zur Kontrolle.</p>
+        <div class="mt-6 pt-6 border-t border-white/15 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display text-lg" style="background: rgba(255,255,255,0.15);">A</div>
+          <div>
+            <div class="font-sans text-sm">Anja R.</div>
+            <div class="font-mono text-[10px] opacity-60 uppercase tracking-widest">Patientin seit 2021</div>
+          </div>
+        </div>
+      </div>
+      <div class="card p-8">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="font-display text-2xl italic leading-tight mt-2">Mein Implantat sitzt perfekt — und die Beratung im Vorfeld war ehrlich und verständlich.</p>
+        <div class="mt-6 pt-6 border-t border-white/15 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display text-lg" style="background: rgba(255,255,255,0.15);">M</div>
+          <div>
+            <div class="font-sans text-sm">Michael K.</div>
+            <div class="font-mono text-[10px] opacity-60 uppercase tracking-widest">Implantatpatient</div>
+          </div>
+        </div>
+      </div>
+      <div class="card p-8">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="font-display text-2xl italic leading-tight mt-2">Sogar unsere Tochter (6) geht freiwillig hin. Das Team ist großartig mit Kindern.</p>
+        <div class="mt-6 pt-6 border-t border-white/15 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display text-lg" style="background: rgba(255,255,255,0.15);">F</div>
+          <div>
+            <div class="font-sans text-sm">Familie Vogt</div>
+            <div class="font-mono text-[10px] opacity-60 uppercase tracking-widest">Familienpatienten</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-wrap items-center gap-8 justify-between border-t border-white/15 pt-10 reveal">
+      <div class="flex items-center gap-3">
+        <div class="font-display text-5xl">4,9</div>
+        <div>
+          <div class="font-mono text-xs tracking-widest">★★★★★</div>
+          <div class="font-sans text-xs opacity-70 mt-1">basierend auf 180+ Bewertungen</div>
+        </div>
+      </div>
+      <div class="font-mono text-[10px] tracking-widest uppercase opacity-70 flex flex-wrap gap-6">
+        <span>· Kassenzulassung</span>
+        <span>· Privatpraxis-Standard</span>
+        <span>· Mitglied ZÄK Nordrhein</span>
+        <span>· Fortbildung Endodontie</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="px-6 lg:px-12 py-24 lg:py-36">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal mb-16">
+      <div class="section-label mb-8"><span>05 — Häufige Fragen</span></div>
+      <h2 class="font-display text-5xl lg:text-6xl leading-[0.95]">
+        Bevor Sie<br>
+        <em class="italic">anrufen.</em>
+      </h2>
+    </div>
+
+    <div class="space-y-2 reveal">
+      <details class="border-t border-white/15 py-6 group" open>
+        <summary class="flex justify-between items-start gap-6">
+          <span class="font-display text-2xl lg:text-3xl pr-8">Bekomme ich kurzfristig einen Termin?</span>
+          <span class="plus font-display text-3xl shrink-0">+</span>
+        </summary>
+        <p class="answer mt-4 font-sans text-lg opacity-80 leading-relaxed pr-12">Ja. Durch unser effektives Terminmanagement halten wir tagesaktuell Slots für Kontrolltermine und akute Beschwerden frei. Rufen Sie an oder nutzen Sie das Formular — wir melden uns innerhalb von 24 Stunden zurück.</p>
+      </details>
+      <details class="border-t border-white/15 py-6 group">
+        <summary class="flex justify-between items-start gap-6">
+          <span class="font-display text-2xl lg:text-3xl pr-8">Welche Kassen werden akzeptiert?</span>
+          <span class="plus font-display text-3xl shrink-0">+</span>
+        </summary>
+        <p class="answer mt-4 font-sans text-lg opacity-80 leading-relaxed pr-12">Wir behandeln gesetzlich und privat Versicherte. Für privatzahnärztliche Leistungen (z. B. PZR, Bleaching, Implantate) erhalten Sie vorab einen transparenten Heil- und Kostenplan.</p>
+      </details>
